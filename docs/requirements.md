@@ -39,7 +39,7 @@ For AI assistants, the target is the same at every tier: when asked "where can I
 - R1.1 The profile is claimed and verified, and the owner has access.
 - R1.2 The primary category is **Cafe**. Add secondary categories only where they're true (Coffee shop, Breakfast restaurant, Brunch restaurant).
 - R1.3 The business name is exactly "Zanders Cafe". Don't stuff keywords into the name: Google can suspend the listing for it.
-- R1.4 Every field is filled in: hours, holiday hours, phone, website (with UTM tags), menu, products, attributes (dine-in, takeaway, wheelchair access, outdoor seating, Wi-Fi, payments), a description that naturally mentions Keiraville, Wollongong, UOW and early opening, and the service area.
+- R1.4 Every field is filled in: hours, holiday hours, phone, website (`https://cafezanders.com`), menu, products, attributes (dine-in, takeaway, wheelchair access, outdoor seating, Wi-Fi, payments), a description that naturally mentions Keiraville, Wollongong, UOW and early opening, and the service area.
 - R1.5 At least 20 real photos (coffee, food, inside, outside, the street front, staff) at launch, then new photos every month.
 - R1.6 A Google Post every week (specials, events, seasonal menu).
 - R1.7 Fill the Q&A with real customer questions, answered by the owner.
@@ -81,7 +81,7 @@ For AI assistants, the target is the same at every tier: when asked "where can I
 - R6.2 Google Business Profile performance: searches, direction requests, calls and website clicks.
 - R6.3 A monthly local rank grid (for example Local Falcon or BrightLocal) centred on the café, with a 3 km radius, for "cafe", "coffee" and "cafe Wollongong".
 - R6.4 A monthly AI check: ask ChatGPT, Gemini, Perplexity, Claude and Google AI Mode 10 fixed questions and record whether Zanders is mentioned and whether the facts are right.
-- R6.5 Website clicks from Google Business Profile are tagged `?utm_source=google&utm_medium=organic&utm_campaign=gbp`.
+- R6.5 Track website clicks from the Google Business Profile with its own Performance report. The profile links to the plain `https://cafezanders.com`; only add tracking tags if analytics that reads them is installed on the site.
 
 ## Out of scope / not allowed
 - Fake reviews, paid reviews, review gating, keyword-stuffed business names, fake addresses, and doorway pages for suburbs the café doesn't serve.

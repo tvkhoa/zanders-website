@@ -18,7 +18,7 @@ The order follows how much each step helps. In local search, the Google Business
 - [ ] Check the categories: primary Cafe, plus true secondary categories.
 - [ ] Fill in every field and attribute. Add the menu and products. Write the description.
 - [ ] Upload at least 20 photos.
-- [ ] Set the website link with UTM tags.
+- [x] Set the website link to `https://cafezanders.com` (done 2026-12-05).
 - [ ] Seed the Q&A.
 - [ ] Claim or fix listings on Apple Business Connect, Bing Places, Facebook, Instagram, Yelp, TripAdvisor, Foursquare, True Local / Yellow Pages, Zomato and Visit Wollongong, with identical details everywhere.
 - [ ] Search for duplicate or old listings and merge or remove them.
