@@ -1,0 +1,11 @@
+// Static site on Cloudflare: Workers static assets serve the Astro build in ./dist.
+{
+  "$schema": "https://unpkg.com/wrangler@4.171.0/config-schema.json",
+  "name": "zanders-cafe",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}
