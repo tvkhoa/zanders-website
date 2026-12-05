@@ -35,7 +35,7 @@ The order follows how much each step helps. In local search, the Google Business
 - [ ] Grow the FAQ from 4 to about 12 questions: dietary options, parking, Wi-Fi, dogs, groups, takeaway, payment.
 - [ ] Add the new pages and facts to `llms.txt`.
 - [ ] Embed the Google map on the Visit section.
-- [ ] Deploy. Make sure Cloudflare "Block AI bots" is off. Verify in Search Console and Bing Webmaster Tools and submit the sitemap.
+- [x] Deploy to cafezanders.com (Cloudflare). AI crawlers allowed. Verified in Google Search Console and Bing Webmaster Tools, sitemap submitted to both (done 2026-12-05).
 - [ ] Check the structured data with Google's Rich Results Test, and Core Web Vitals with PageSpeed Insights on mobile.
 
 ## Phase 3: Reviews (from week 2, ongoing), R2
