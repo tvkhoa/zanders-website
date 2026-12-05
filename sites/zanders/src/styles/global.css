@@ -380,13 +380,17 @@ address {
 
 details {
   border-bottom: 1px solid var(--line);
-  padding-block: 0.85rem;
+  padding-block: 0.25rem;
 }
 
+/* The whole question row is the tap target: at least 44px tall. */
 summary {
+  min-height: 2.75rem;
+  padding-block: 0.6rem;
   cursor: pointer;
   font-weight: 550;
   font-size: 1.1rem;
+  line-height: 1.35;
 }
 
 summary::marker {
@@ -514,14 +518,17 @@ main .button:hover {
 
 .press li {
   display: grid;
-  gap: 0.15rem;
-  padding-block: 0.85rem;
+  gap: 0;
+  padding-block: 0.4rem 0.85rem;
   border-bottom: 1px solid var(--line);
 }
 
 .press a {
+  display: block;
+  padding-block: 0.6rem;
   font-size: 1.15rem;
   font-weight: 500;
+  line-height: 1.35;
 }
 
 .press span {
@@ -533,6 +540,105 @@ main .button:hover {
   padding-block: 3rem 4rem;
   color: var(--muted);
   font-size: 1rem;
+}
+
+/* Standalone links get a finger-sized hit area without changing how they look. */
+.map-link,
+.footer a,
+.quotes figcaption a {
+  display: inline-block;
+  padding-block: 0.6rem;
+}
+
+.quotes figcaption a {
+  padding-block: 0.7rem;
+  margin-block: -0.7rem;
+}
+
+/* Phones: pinned Call / Directions bar, shown once the hero buttons scroll away. */
+.quick-actions {
+  display: none;
+}
+
+@media (max-width: 40rem) {
+  body {
+    font-size: 1.0625rem;
+  }
+
+  .lede {
+    font-size: 1.15rem;
+  }
+
+  h2 {
+    font-size: 1.75rem;
+  }
+
+  main section {
+    padding-block: 2.25rem 0.25rem;
+  }
+
+  .hours-table {
+    font-size: 1rem;
+  }
+
+  .hours-table th,
+  .hours-table td {
+    padding-inline: 0.6rem;
+  }
+
+  .hours-table th {
+    white-space: nowrap;
+  }
+
+  .today-tag {
+    margin-left: 0.35rem !important;
+    padding-inline: 0.4rem !important;
+  }
+
+  .actions .button {
+    flex: 1 1 12rem;
+    text-align: center;
+  }
+
+  .quick-actions {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 10;
+    display: flex;
+    gap: 0.5rem;
+    padding: 0.6rem 1rem calc(0.6rem + env(safe-area-inset-bottom));
+    background: var(--bg);
+    border-top: 1px solid var(--line);
+    box-shadow: 0 -4px 16px rgb(59 30 28 / 0.08);
+    transform: translateY(110%);
+    transition: transform 0.2s ease;
+  }
+
+  .quick-actions.is-visible {
+    transform: none;
+  }
+
+  .quick-actions a {
+    flex: 1;
+    min-height: 3rem;
+    display: grid;
+    place-items: center;
+    border: 2px solid var(--coral-ink);
+    border-radius: 999px;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--coral-ink);
+  }
+
+  .quick-actions a.primary {
+    background: var(--coral-ink);
+    color: var(--on-coral);
+  }
+
+  /* Room so the pinned bar never covers the last line of the page. */
+  .footer {
+    padding-bottom: calc(6rem + env(safe-area-inset-bottom));
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

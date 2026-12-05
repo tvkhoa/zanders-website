@@ -64,9 +64,9 @@ const description = `${business.name} is a neighbourhood café at ${addressLine(
         <template id="heart-mark"><Fragment set:html={heart} /></template>
       </div>
 
-      <div class="actions">
+      <div class="actions" id="hero-actions">
         <a class="button primary" href={business.googleMapsUrl}>Get directions</a>
-        {business.phone && <a class="button" href={`tel:${business.phone.replace(/\s/g, "")}`}>Call {business.phone}</a>}
+        {business.phone && <a class="button" href={`tel:${business.phone.replace(/[\s()]/g, "")}`}>Call {business.phone}</a>}
       </div>
     </div>
   </header>
@@ -179,7 +179,7 @@ const description = `${business.name} is a neighbourhood café at ${addressLine(
           }
         </dl>
       </div>
-      <p><a href={business.googleMapsUrl}>Open in Google Maps</a></p>
+      <p><a class="map-link" href={business.googleMapsUrl}>Open in Google Maps</a></p>
     </section>
 
     <section aria-labelledby="press">
@@ -223,6 +223,11 @@ const description = `${business.name} is a neighbourhood café at ${addressLine(
       )
     }
   </footer>
+
+  <nav class="quick-actions" aria-label="Call or get directions">
+    {business.phone && <a href={`tel:${business.phone.replace(/[\s()]/g, "")}`}>Call</a>}
+    <a class="primary" href={business.googleMapsUrl}>Directions</a>
+  </nav>
 
   <script>
     // Live open/closed status and today's row, in Sydney time whatever the visitor's timezone.
@@ -320,6 +325,13 @@ const description = `${business.name} is a neighbourhood café at ${addressLine(
           row.querySelector("td")!.append(track);
         }
       });
+    }
+
+    // Phones: show the pinned Call / Directions bar only while the hero buttons are off screen.
+    const heroActions = document.getElementById("hero-actions");
+    const quick = document.querySelector<HTMLElement>(".quick-actions");
+    if (heroActions && quick && "IntersectionObserver" in window) {
+      new IntersectionObserver(([entry]) => quick.classList.toggle("is-visible", !entry.isIntersecting)).observe(heroActions);
     }
 
     update();
