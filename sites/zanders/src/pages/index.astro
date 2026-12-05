@@ -254,16 +254,23 @@ const description = `${business.name} is a neighbourhood café at ${addressLine(
       }
     }
 
+    // Sydney time worked out from UTC, not from the browser's timezone data: privacy extensions can
+    // tamper with Intl/timezone APIs (seen in testing). NSW is UTC+10, or UTC+11 during daylight saving,
+    // which runs from 2am on the first Sunday in October to 3am on the first Sunday in April.
+    const firstSunday = (year: number, month: number) => {
+      const d = new Date(Date.UTC(year, month, 1)).getUTCDay();
+      return 1 + ((7 - d) % 7);
+    };
+    function sydneyOffsetHours(ms: number) {
+      const y = new Date(ms).getUTCFullYear();
+      const dstStart = Date.UTC(y, 9, firstSunday(y, 9), 2) - 10 * 3600e3; // 2am AEST
+      const dstEnd = Date.UTC(y, 3, firstSunday(y, 3), 3) - 11 * 3600e3; // 3am AEDT
+      return ms >= dstStart || ms < dstEnd ? 11 : 10;
+    }
     function sydneyNow() {
-      const parts = new Intl.DateTimeFormat("en-AU", {
-        timeZone: "Australia/Sydney",
-        weekday: "long",
-        hour: "numeric",
-        minute: "numeric",
-        hourCycle: "h23",
-      }).formatToParts(new Date(Date.now() + clockOffset));
-      const get = (type: string) => parts.find((p) => p.type === type)!.value;
-      return { day: get("weekday").toLowerCase(), minutes: Number(get("hour")) * 60 + Number(get("minute")) };
+      const ms = Date.now() + clockOffset;
+      const local = new Date(ms + sydneyOffsetHours(ms) * 3600e3);
+      return { day: days[(local.getUTCDay() + 6) % 7], minutes: local.getUTCHours() * 60 + local.getUTCMinutes() };
     }
 
     function update() {
