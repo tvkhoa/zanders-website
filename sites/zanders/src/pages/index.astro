@@ -241,6 +241,19 @@ const description = `${business.name} is a neighbourhood café at ${addressLine(
       return [h && `${h} hr`, m && `${m} min`].filter(Boolean).join(" ") || "1 min";
     };
 
+    // A visitor's device clock can be wrong (we've seen one 11 hours behind), which would show the wrong
+    // open/closed status. So take the time from the server's Date header and only fall back to the device.
+    let clockOffset = 0;
+    async function syncClock() {
+      try {
+        const res = await fetch(location.pathname, { method: "HEAD", cache: "no-store" });
+        const server = Date.parse(res.headers.get("date") ?? "");
+        if (!Number.isNaN(server)) clockOffset = server - Date.now();
+      } catch {
+        // Offline or blocked: keep using the device clock.
+      }
+    }
+
     function sydneyNow() {
       const parts = new Intl.DateTimeFormat("en-AU", {
         timeZone: "Australia/Sydney",
@@ -248,7 +261,7 @@ const description = `${business.name} is a neighbourhood café at ${addressLine(
         hour: "numeric",
         minute: "numeric",
         hourCycle: "h23",
-      }).formatToParts(new Date());
+      }).formatToParts(new Date(Date.now() + clockOffset));
       const get = (type: string) => parts.find((p) => p.type === type)!.value;
       return { day: get("weekday").toLowerCase(), minutes: Number(get("hour")) * 60 + Number(get("minute")) };
     }
@@ -303,6 +316,7 @@ const description = `${business.name} is a neighbourhood café at ${addressLine(
     }
 
     update();
+    syncClock().then(update);
     setInterval(update, 60_000);
   </script>
 </Base>
