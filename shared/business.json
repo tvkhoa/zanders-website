@@ -1,0 +1,174 @@
+{
+  "name": "Zanders Cafe",
+  "shortName": "Zanders",
+  "description": "Zanders Cafe is a neighbourhood café on Gipps Road in Keiraville, Wollongong, serving the local community since 2008. Vittoria coffee, breakfast, brunch and lunch, near the University of Wollongong and the Wollongong Botanic Garden. Open early every day of the week.",
+  "address": {
+    "street": "Shop 1/215-217 Gipps Rd",
+    "suburb": "Keiraville",
+    "state": "NSW",
+    "postcode": "2500",
+    "country": "AU"
+  },
+  "geo": {
+    "lat": -34.4146919,
+    "lng": 150.8723602
+  },
+  "phone": "(02) 4227 6483",
+  "email": "",
+  "priceRange": "$$",
+  "servesCuisine": [
+    "Coffee",
+    "Breakfast",
+    "Brunch",
+    "Lunch"
+  ],
+  "googleMapsUrl": "https://maps.google.com/?cid=14748282007529859872",
+  "website": "https://cafezanders.com",
+  "social": {
+    "instagram": "https://www.instagram.com/zanders_cafe/",
+    "facebook": "https://www.facebook.com/zanderskeiraville/"
+  },
+  "hours": {
+    "monday": {
+      "opens": "06:30",
+      "closes": "14:30"
+    },
+    "tuesday": {
+      "opens": "06:30",
+      "closes": "14:30"
+    },
+    "wednesday": {
+      "opens": "06:30",
+      "closes": "14:30"
+    },
+    "thursday": {
+      "opens": "06:30",
+      "closes": "14:30"
+    },
+    "friday": {
+      "opens": "06:30",
+      "closes": "14:30"
+    },
+    "saturday": {
+      "opens": "07:00",
+      "closes": "14:00"
+    },
+    "sunday": {
+      "opens": "07:00",
+      "closes": "14:00"
+    }
+  },
+  "highlights": [
+    "Vittoria coffee",
+    "Open from 6:30am on weekdays and 7am on weekends",
+    "Indoor and outdoor seating",
+    "Dogs welcome in the outdoor area",
+    "Family friendly, with high chairs",
+    "Wheelchair-accessible seating"
+  ],
+  "menu": [],
+  "faq": [
+    {
+      "q": "What are Zanders Cafe's opening hours?",
+      "a": "Monday to Friday 6:30am to 2:30pm, and Saturday and Sunday 7am to 2pm."
+    },
+    {
+      "q": "Where is Zanders Cafe?",
+      "a": "Shop 1/215-217 Gipps Rd, Keiraville NSW 2500 — in Keiraville, Wollongong, near the University of Wollongong and the Wollongong Botanic Garden."
+    },
+    {
+      "q": "Is Zanders open early for coffee?",
+      "a": "Yes. We open at 6:30am on weekdays and 7am on weekends."
+    },
+    {
+      "q": "Is Zanders open on weekends?",
+      "a": "Yes, Saturday and Sunday from 7am to 2pm."
+    },
+    {
+      "q": "Is Zanders dog-friendly?",
+      "a": "Yes, dogs are welcome in our outdoor seating area. Dogs aren't allowed inside."
+    },
+    {
+      "q": "What payment does Zanders accept?",
+      "a": "Visa, Mastercard, American Express, Eftpos and debit cards, plus tap-to-pay with your phone or watch."
+    },
+    {
+      "q": "Is there parking near Zanders?",
+      "a": "Yes, there's free street parking nearby."
+    },
+    {
+      "q": "Can I get takeaway from Zanders?",
+      "a": "Yes, takeaway is available, and we also have indoor and outdoor seating if you'd like to stay."
+    }
+  ],
+  "reviews": {
+    "asOf": "2026-12-05",
+    "writeUrl": "https://g.page/r/CSArGppYbKzMEBM/review",
+    "platforms": [
+      {
+        "name": "Google",
+        "rating": 4.4,
+        "count": 181,
+        "url": "https://search.google.com/local/reviews?placeid=ChIJleuPrYIZE2sRICsamlhsrMw"
+      },
+      {
+        "name": "Facebook",
+        "rating": 4.7,
+        "count": 42,
+        "url": "https://www.facebook.com/zanderskeiraville/reviews"
+      }
+    ],
+    "mentions": [
+      "Coffee",
+      "Cakes",
+      "Banana bread",
+      "Bacon and egg rolls",
+      "Freshly made food",
+      "Friendly staff",
+      "Dog-friendly outdoor seating"
+    ]
+  },
+  "press": [
+    {
+      "title": "Five minutes with Gloria Ruvinov, Zanders, Keiraville",
+      "publisher": "Region Illawarra",
+      "date": "2023-09-24",
+      "url": "https://regionillawarra.com.au/five-minutes-with-gloria-ruvinov-zanders-keiraville/10139/"
+    },
+    {
+      "title": "Sitting down at Zanders",
+      "publisher": "Steel City Beverage Co.",
+      "date": "2022-06-17",
+      "url": "https://scbc.au/blogs/news/sitting-down-at-zanders"
+    },
+    {
+      "title": "Zander's has been serving Keiraville since 2008 — how does the coffee hold up?",
+      "publisher": "Coffee or Milk, on Instagram",
+      "date": "",
+      "url": "https://www.instagram.com/reel/Dfv-yi5Bfl6/"
+    }
+  ],
+  "testimonials": [
+    {
+      "text": "Love this place! The staff are so friendly, the food is delicious…",
+      "author": "Nhung D.",
+      "rating": 5,
+      "date": "2026-10-01",
+      "url": "https://search.google.com/local/reviews?placeid=ChIJleuPrYIZE2sRICsamlhsrMw"
+    },
+    {
+      "text": "This place put a smile on my face. Special shout out to the customer service.",
+      "author": "Theresa J.",
+      "rating": 5,
+      "date": "2026-11-01",
+      "url": "https://search.google.com/local/reviews?placeid=ChIJleuPrYIZE2sRICsamlhsrMw"
+    },
+    {
+      "text": "The outside seating is dog-friendly which is a plus in our books.",
+      "author": "Cassandra",
+      "rating": 5,
+      "date": "2023",
+      "url": "https://search.google.com/local/reviews?placeid=ChIJleuPrYIZE2sRICsamlhsrMw"
+    }
+  ]
+}

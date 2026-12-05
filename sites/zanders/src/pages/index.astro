@@ -1,0 +1,308 @@
+---
+import Base from "../layouts/Base.astro";
+import {
+  business,
+  DAYS,
+  DAY_SHORT,
+  hours,
+  fmtTime,
+  hoursGroups,
+  hoursSentence,
+  addressLine,
+  cafeJsonLd,
+  faqJsonLd,
+} from "../../../../shared/business";
+import logo from "../assets/logo.svg?raw";
+import heart from "../assets/heart.svg?raw";
+
+const DAY_LONG = (d: string) => d[0].toUpperCase() + d.slice(1);
+const range = (h: { opens: string; closes: string } | null) => (h ? `${fmtTime(h.opens)} – ${fmtTime(h.closes)}` : "Closed");
+
+const menu = business.menu as { section: string; items: { name: string; description?: string; price?: string }[] }[];
+const highlights = business.highlights as string[];
+const { instagram, facebook } = business.social;
+const reviews = business.reviews;
+const testimonials = business.testimonials as { text: string; author: string; rating: number; date: string; url?: string }[];
+const press = business.press as { title: string; publisher: string; date: string; url: string }[];
+/** "2026-10-01" -> "October 2026"; a bare year like "2023" stays as it is. */
+const monthYear = (iso: string) =>
+  !iso ? "" : /^\d{4}$/.test(iso) ? iso : new Date(`${iso}T00:00:00`).toLocaleDateString("en-AU", { month: "long", year: "numeric" });
+const asOf = monthYear(reviews.asOf);
+
+const title = `${business.name} — café in Keiraville, Wollongong`;
+const description = `${business.name} is a neighbourhood café at ${addressLine()}, near the University of Wollongong. Open ${hoursSentence()}.`;
+---
+
+<Base title={title} description={description} jsonLd={[cafeJsonLd(), faqJsonLd(business.faq)]}>
+  <header class="hero">
+    <div class="wrap">
+      <h1><span class="visually-hidden">{business.name}</span><Fragment set:html={logo} /></h1>
+      <p class="place">Neighbourhood café in Keiraville, Wollongong, since 2008</p>
+
+      <div class="hours-panel">
+        <div class="status" id="status" aria-live="polite">
+          <p class="status-main">Open every day</p>
+          <p class="status-sub">{hoursSentence()}</p>
+        </div>
+
+        <table class="hours-table" data-hours={JSON.stringify(hours)}>
+          <caption class="visually-hidden">Opening hours</caption>
+          <tbody>
+            {
+              DAYS.map((day) => (
+                <tr data-day={day}>
+                  <th scope="row">
+                    <span class="day-label">{DAY_LONG(day)}</span>
+                    <span class="today-tag">Today</span>
+                  </th>
+                  <td>{range(hours[day])}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+        <template id="heart-mark"><Fragment set:html={heart} /></template>
+      </div>
+
+      <div class="actions">
+        <a class="button primary" href={business.googleMapsUrl}>Get directions</a>
+        {business.phone && <a class="button" href={`tel:${business.phone.replace(/\s/g, "")}`}>Call {business.phone}</a>}
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section aria-labelledby="about">
+      <h2 id="about">About Zanders</h2>
+      <p class="lede">{business.description}</p>
+      {
+        highlights.length > 0 && (
+          <ul class="highlights">
+            {highlights.map((h) => (
+              <li>{h}</li>
+            ))}
+          </ul>
+        )
+      }
+    </section>
+
+    {
+      menu.length > 0 && (
+        <section aria-labelledby="menu">
+          <h2 id="menu">Menu</h2>
+          {menu.map((s) => (
+            <div class="menu-section">
+              <h3>{s.section}</h3>
+              <dl>
+                {s.items.map((i) => (
+                  <div class="menu-item">
+                    <dt>
+                      {i.name}
+                      {i.price && <span class="price">{i.price}</span>}
+                    </dt>
+                    {i.description && <dd>{i.description}</dd>}
+                  </div>
+                ))}
+              </dl>
+            </div>
+          ))}
+        </section>
+      )
+    }
+
+    <section aria-labelledby="reviews">
+      <h2 id="reviews">What people say</h2>
+      <ul class="ratings">
+        {
+          reviews.platforms.map((p) => (
+            <li>
+              <a href={p.url}>
+                <span class="score">{p.rating.toFixed(1)}</span>
+                <span class="hearts" style={`--fill:${(p.rating / 5) * 100}%`} aria-hidden="true" />
+                <span class="source">
+                  {p.count} {p.name} reviews
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="as-of">Ratings out of 5, as of {asOf}.</p>
+
+      {
+        testimonials.length > 0 && (
+          <ul class="quotes">
+            {testimonials.map((t) => (
+              <li>
+                <figure>
+                  <span class="hearts small" style={`--fill:${(t.rating / 5) * 100}%`} aria-label={`${t.rating} out of 5`} />
+                  <blockquote>
+                    <p>{t.text}</p>
+                  </blockquote>
+                  <figcaption>
+                    {t.author}, {t.url ? <a href={t.url}>Google review</a> : "Google review"}{t.date && `, ${monthYear(t.date)}`}
+                  </figcaption>
+                </figure>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+
+      <h3>What reviews mention most</h3>
+      <ul class="highlights">
+        {reviews.mentions.map((m) => <li>{m}</li>)}
+      </ul>
+
+      <div class="actions">
+        <a class="button primary" href={reviews.platforms[0].url}>Read our Google reviews</a>
+        <a class="button" href={reviews.writeUrl}>Write a review</a>
+      </div>
+    </section>
+
+    <section aria-labelledby="visit">
+      <h2 id="visit">Visit</h2>
+      <div class="visit">
+        <address>
+          {business.name}<br />
+          {business.address.street}<br />
+          {`${business.address.suburb} ${business.address.state} ${business.address.postcode}`}
+        </address>
+        <dl class="hours-list">
+          {
+            hoursGroups().map((g) => (
+              <div>
+                <dt>{g.label}</dt>
+                <dd>{g.text}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+      <p><a href={business.googleMapsUrl}>Open in Google Maps</a></p>
+    </section>
+
+    <section aria-labelledby="press">
+      <h2 id="press">Zanders around the web</h2>
+      <ul class="press">
+        {
+          press.map((a) => (
+            <li>
+              <a href={a.url}>{a.title}</a>
+              <span>
+                {a.publisher}
+                {a.date && `, ${monthYear(a.date)}`}
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section aria-labelledby="faq">
+      <h2 id="faq">Questions people ask</h2>
+      {
+        business.faq.map(({ q, a }) => (
+          <details>
+            <summary>{q}</summary>
+            <p>{a}</p>
+          </details>
+        ))
+      }
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    {
+      (instagram || facebook) && (
+        <p>
+          {instagram && <a href={instagram}>Instagram</a>}
+          {instagram && facebook && " and "}
+          {facebook && <a href={facebook}>Facebook</a>}
+        </p>
+      )
+    }
+  </footer>
+
+  <script>
+    // Live open/closed status and today's row, in Sydney time whatever the visitor's timezone.
+    const table = document.querySelector<HTMLElement>(".hours-table")!;
+    const hours: Record<string, { opens: string; closes: string } | null> = JSON.parse(table.dataset.hours!);
+    const days = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"];
+    const toMin = (t: string) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3));
+    const fmt = (t: string) => {
+      const h = Number(t.slice(0, 2));
+      const m = t.slice(3);
+      return `${h % 12 || 12}${m === "00" ? "" : `:${m}`}${h >= 12 ? "pm" : "am"}`;
+    };
+    const span = (mins: number) => {
+      const h = Math.floor(mins / 60);
+      const m = mins % 60;
+      return [h && `${h} hr`, m && `${m} min`].filter(Boolean).join(" ") || "1 min";
+    };
+
+    function sydneyNow() {
+      const parts = new Intl.DateTimeFormat("en-AU", {
+        timeZone: "Australia/Sydney",
+        weekday: "long",
+        hour: "numeric",
+        minute: "numeric",
+        hourCycle: "h23",
+      }).formatToParts(new Date());
+      const get = (type: string) => parts.find((p) => p.type === type)!.value;
+      return { day: get("weekday").toLowerCase(), minutes: Number(get("hour")) * 60 + Number(get("minute")) };
+    }
+
+    function update() {
+      const now = sydneyNow();
+      const i = days.indexOf(now.day);
+      const today = hours[now.day];
+      let main: string;
+      let sub: string;
+      let open = false;
+
+      if (today && now.minutes >= toMin(today.opens) && now.minutes < toMin(today.closes)) {
+        open = true;
+        main = "Open now";
+        sub = `Closes at ${fmt(today.closes)}, in ${span(toMin(today.closes) - now.minutes)}`;
+      } else if (today && now.minutes < toMin(today.opens)) {
+        main = "Closed";
+        sub = `Opens today at ${fmt(today.opens)}`;
+      } else {
+        let k = 1;
+        while (k < 7 && !hours[days[(i + k) % 7]]) k++;
+        const next = days[(i + k) % 7];
+        const when = k === 1 ? "tomorrow" : next[0].toUpperCase() + next.slice(1);
+        main = "Closed";
+        sub = `Opens ${when} at ${fmt(hours[next]!.opens)}`;
+      }
+
+      const status = document.getElementById("status")!;
+      status.querySelector(".status-main")!.textContent = main;
+      status.querySelector(".status-sub")!.textContent = sub;
+      status.classList.toggle("is-open", open);
+
+      // Highlight today; while open, a track under today's hours shows how much of the day is left.
+      table.querySelectorAll<HTMLElement>("tr").forEach((row) => {
+        const isToday = row.dataset.day === now.day;
+        row.classList.toggle("is-today", isToday);
+        row.querySelector(".day-track")?.remove();
+        if (isToday && open && today) {
+          const pct = ((now.minutes - toMin(today.opens)) / (toMin(today.closes) - toMin(today.opens))) * 100;
+          const track = document.createElement("span");
+          track.className = "day-track";
+          track.setAttribute("aria-hidden", "true");
+          track.style.setProperty("--done", `${pct}%`);
+          const marker = document.createElement("span");
+          marker.className = "now";
+          marker.append((document.getElementById("heart-mark") as HTMLTemplateElement).content.cloneNode(true));
+          track.append(marker);
+          row.querySelector("td")!.append(track);
+        }
+      });
+    }
+
+    update();
+    setInterval(update, 60_000);
+  </script>
+</Base>
